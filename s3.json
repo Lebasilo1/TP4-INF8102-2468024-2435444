@@ -1,0 +1,42 @@
+{
+  "AWSTemplateFormatVersion" : "2010-09-09",
+  "Description" : "S3 bucket",
+  "Resources" : {
+    "S3Bucket" : {
+      "DeletionPolicy": "Retain",
+      "Type": "AWS::S3::Bucket",
+      "Description": "S3 bucket creation",
+      "Properties": {
+        "BucketName": "polystudents-tp4",
+        "AccessControl": "Private",
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "aws:kms",
+                "KMSMasterKeyID": "arn:aws:kms:us-east-1:123994170748:key/2198f729-4a5c-494c-a0c0-62191770439b"
+              }
+            }
+          ]
+        },
+        "VersioningConfiguration": {
+          "Status": "Enabled"
+        }
+      }
+    }
+  },
+  "Outputs" : {
+    "S3Bucket" : {
+      "Description": "Bucket Created! :p",
+      "Value" : { "Ref": "S3Bucket" }
+    }
+  }
+}
+
+ 
